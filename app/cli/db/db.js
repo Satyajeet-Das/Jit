@@ -11,16 +11,20 @@ if (!fs.existsSync(dbPath)) {
 
 
 // Initialize the journal entries table if it doesn't exist
-const initStmt = `CREATE TABLE IF NOT EXISTS entries (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  message TEXT NOT NULL,
-  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+const initStmt = `
 CREATE TABLE IF NOT EXISTS config (
   id INTEGER PRIMARY KEY,
   username TEXT,
   email TEXT
-);`;
+);
+CREATE TABLE IF NOT EXISTS entries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  message TEXT NOT NULL,
+  timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(user_id) REFERENCES config(id)
+);
+`;
 
 const db = new Database(dbPath);
 db.exec(initStmt);
