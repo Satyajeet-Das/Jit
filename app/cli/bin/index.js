@@ -13,5 +13,6 @@ program
 // Import commands
 require('../commands/config')(program);
 require('../commands/commit')(program);
+require('../commands/view')(program);
 
 program.parse();

@@ -29,5 +29,4 @@ CREATE TABLE IF NOT EXISTS entries (
 const db = new Database(dbPath);
 db.exec(initStmt);
 
-
 module.exports = db;

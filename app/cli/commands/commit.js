@@ -1,12 +1,27 @@
 const db = require('../db/db');
+const inqirer = require('inquirer');
 
 module.exports = (program) => {
   program
-    .command('commit <message>')
+    .command('commit')
+    .option('-m, --message <message>', 'Commit message for the journal entry')
     .description('Commit your journal entry with a message')
-    .action((message) => {
+    .action(async (options) => {
       try {
-        if (!message || typeof message !== 'string' || message.trim().length === 0) {
+        let message = options.message;
+        if (!message) {
+            ans = await inqirer.prompt([
+                {
+                    type: 'input',
+                    name: 'msg',
+                    message: 'Enter your commit message:',
+                }
+            ]);
+
+            message = ans.msg;
+        }
+
+        if (typeof message !== 'string' || message.trim().length === 0) {
           throw new Error('Commit message cannot be empty and must be a valid string.');
         }
         
