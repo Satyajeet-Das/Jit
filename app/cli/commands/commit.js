@@ -10,15 +10,14 @@ module.exports = (program) => {
       try {
         let message = options.message;
         if (!message) {
-            ans = await inqirer.prompt([
-                {
-                    type: 'input',
-                    name: 'msg',
-                    message: 'Enter your commit message:',
-                }
-            ]);
-
-            message = ans.msg;
+          ans = await inqirer.prompt([
+            {
+              type: 'input',
+              name: 'msg',
+              message: 'Enter your commit message:',
+            }
+          ]);
+          message = ans.msg;
         }
 
         if (typeof message !== 'string' || message.trim().length === 0) {
@@ -33,8 +32,10 @@ module.exports = (program) => {
         }
         
         const userId = 1;  // Offline Always uses the default user with ID 1
-        const stmt = db.prepare('INSERT INTO entries (user_id, message) VALUES (?, ?)');
-        stmt.run(userId, message);
+        const timestamp = new Date().toISOString();
+        console.log('Timestamp for entry:', timestamp);
+        const stmt = db.prepare('INSERT INTO entries (user_id, message, timestamp) VALUES (?, ?, ?)');
+        stmt.run(userId, message, timestamp);
         console.log('Journal entry committed:', message);
       } catch (error) {
         console.error('Error committing journal entry:', error.message);
