@@ -14,6 +14,12 @@ program
 require('../commands/config')(program);
 require('../commands/commit')(program);
 require('../commands/view')(program);
+require('../commands/list')(program);
 require('../commands/open')(program);
+require('../commands/edit')(program);
+require('../commands/delete')(program);
+require('../commands/search')(program);
+require('../commands/export')(program);
+require('../commands/stats')(program);
 
 program.parse();
