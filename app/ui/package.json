@@ -8,14 +8,20 @@
     "dev": "vite",
     "electron": "electron .",
     "lint": "eslint .",
-    "start": "concurrently \"npm run dev\" \"npm run electron\""
+    "start": "concurrently \"npm run dev\" \"npm run electron\"",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "postinstall": "npm run rebuild"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
+    "better-sqlite3": "^12.6.2",
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^4.1.18"
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -24,6 +30,7 @@
     "@vitejs/plugin-react-swc": "^4.2.2",
     "concurrently": "^9.2.1",
     "electron": "^39.2.7",
+    "@electron/rebuild": "^3.7.2",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",

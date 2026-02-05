@@ -14,5 +14,6 @@ program
 require('../commands/config')(program);
 require('../commands/commit')(program);
 require('../commands/view')(program);
+require('../commands/open')(program);
 
 program.parse();

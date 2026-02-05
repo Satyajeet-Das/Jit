@@ -1,6 +1,6 @@
 import { Lock, Check } from "lucide-react";
 
-function JournalEntry({ entry }) {
+function JournalEntry({ entry, isEncrypted }) {
   return (
     <div className="p-5 bg-[#14161a] border border-gray-800 rounded-lg hover:border-gray-700 transition-colors cursor-pointer group">
       <div className="flex items-center justify-between mb-3">
@@ -10,7 +10,7 @@ function JournalEntry({ entry }) {
           <span>{entry.time}</span>
         </div>
         <div className="flex items-center space-x-2">
-          {entry.encrypted && (
+          {isEncrypted && (
             <Lock className="w-3 h-3 text-green-500/70" />
           )}
           <Check className="w-3 h-3 text-green-500" />

@@ -8,7 +8,8 @@ function TimelineView({
   setShowEditor, 
   newEntry, 
   setNewEntry, 
-  handleNewEntry 
+  handleNewEntry,
+  isEncrypted
 }) {
   return (
     <>
@@ -44,7 +45,7 @@ function TimelineView({
         ) : (
           <div className="space-y-4 max-w-3xl">
             {entries.map((entry) => (
-              <JournalEntry key={entry.id} entry={entry} />
+              <JournalEntry key={entry.id} entry={entry} isEncrypted={isEncrypted} />
             ))}
           </div>
         )}

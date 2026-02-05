@@ -3,7 +3,8 @@ function SettingsView({
   setIsEncrypted, 
   syncStatus, 
   setSyncStatus, 
-  entries 
+  entries,
+  storageInfo
 }) {
   const syncColors = {
     offline: "text-gray-500",
@@ -82,15 +83,21 @@ function SettingsView({
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">Local Path</span>
-              <span className="text-gray-300 font-mono">~/.jit/data</span>
+              <span className="text-gray-300 font-mono">
+                {storageInfo?.path || "~/.jit/app.db"}
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Total Entries</span>
-              <span className="text-gray-300">{entries.length}</span>
+              <span className="text-gray-300">
+                {storageInfo?.totalEntries ?? entries.length}
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">Storage Used</span>
-              <span className="text-gray-300">2.4 MB</span>
+              <span className="text-gray-300">
+                {storageInfo?.storageUsed || "0.00 MB"}
+              </span>
             </div>
           </div>
         </div>

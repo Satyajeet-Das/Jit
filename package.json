@@ -1,0 +1,16 @@
+{
+  "name": "jit-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jit - A journaling app with CLI and desktop interface",
+  "workspaces": [
+    "app/cli",
+    "app/ui"
+  ],
+  "scripts": {
+    "postinstall": "cd app/ui && npm run rebuild"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2"
+  }
+}
